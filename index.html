@@ -1481,20 +1481,51 @@ if ('serviceWorker' in navigator) {
     sessionStorage.setItem('pwaDismissed', '1');
     bar.classList.remove('show');
   });
+  function isGcSkipped() {
+    try { return localStorage.getItem('skipgc') === 't'; } catch { return false; }
+  }
   window.addEventListener('appinstalled', () => {
     bar.classList.remove('show');
-    if (window.goatcounter && window.goatcounter.count) {
+    if (!isGcSkipped() && window.goatcounter && window.goatcounter.count) {
       window.goatcounter.count({ path: '/pwa-installed', title: 'PWA Installed', event: true });
     }
   });
   if (isStandalone) {
     window.addEventListener('load', () => {
       setTimeout(() => {
-        if (window.goatcounter && window.goatcounter.count) {
+        if (!isGcSkipped() && window.goatcounter && window.goatcounter.count) {
           window.goatcounter.count({ path: '/app-open', title: 'App Open (Home Screen)', event: true });
         }
       }, 1500);
     });
+  }
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var skip = false;
+  try {
+    if (params.get('me') === '1') {
+      localStorage.setItem('skipgc', 't');
+      skip = true;
+      window.addEventListener('DOMContentLoaded', function () {
+        var t = document.createElement('div');
+        t.textContent = '이 기기는 이제 통계에서 제외돼요';
+        t.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#2C201B;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.22)';
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 3500);
+      });
+    } else if (params.get('me') === '0') {
+      localStorage.removeItem('skipgc');
+      skip = false;
+    } else {
+      skip = localStorage.getItem('skipgc') === 't';
+    }
+  } catch (e) {}
+  window.goatcounter = window.goatcounter || {};
+  if (skip) {
+    window.goatcounter.no_onload = true;
   }
 })();
 </script>
