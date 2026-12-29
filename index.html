@@ -1444,8 +1444,23 @@ if ('serviceWorker' in navigator) {
     sessionStorage.setItem('pwaDismissed', '1');
     bar.classList.remove('show');
   });
-  window.addEventListener('appinstalled', () => bar.classList.remove('show'));
+  window.addEventListener('appinstalled', () => {
+    bar.classList.remove('show');
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: '/pwa-installed', title: 'PWA Installed', event: true });
+    }
+  });
+  if (isStandalone) {
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: '/app-open', title: 'App Open (Home Screen)', event: true });
+        }
+      }, 1500);
+    });
+  }
 })();
 </script>
+<script data-goatcounter="https://ongatnal-menu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
