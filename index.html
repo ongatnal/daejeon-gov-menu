@@ -1431,46 +1431,52 @@ if ('serviceWorker' in navigator) {
   if (isStandalone || sessionStorage.getItem('pwaDismissed') === '1') return;
 
   const ua = navigator.userAgent || '';
-  const isInApp = /KAKAOTALK|Barcelona|Threads|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|BAND/i.test(ua);
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isChromeDesktopOrMobile = /Chrome\//i.test(ua) && !/KAKAOTALK|Barcelona|Threads|Instagram|FBAN|FBAV|NAVER|Line\/|BAND|; wv\)|EdgA/i.test(ua);
+  const titleEl = bar.querySelector('.pwa-title');
+  const subEl = bar.querySelector('.pwa-sub');
+  const intentUrl = 'intent://ongatnal.github.io/daejeon-gov-menu/#Intent;scheme=https;package=com.android.chrome;end';
 
-  if (isInApp) {
-    const titleEl = bar.querySelector('.pwa-title');
-    const subEl = bar.querySelector('.pwa-sub');
+  function showChromeFallback() {
+    if (deferredPrompt) return;
     if (isAndroid) {
       titleEl.textContent = '소야 아이콘으로 앱 설치하기';
-      subEl.textContent = '이 앱에선 설치가 안 돼요 · 크롬으로 열어요';
+      subEl.textContent = '크롬으로 열면 홈 화면에 바로 설치돼요';
       btn.textContent = '크롬으로 열기';
-      btn.addEventListener('click', () => {
-        location.href = 'intent://ongatnal.github.io/daejeon-gov-menu/#Intent;scheme=https;package=com.android.chrome;end';
-      });
+      btn.style.display = '';
+      btn.onclick = () => { location.href = intentUrl; };
+      bar.classList.add('show');
     } else if (isIOS) {
       titleEl.textContent = '홈 화면에 앱으로 추가';
-      subEl.textContent = '오른쪽 아래 Safari로 열기 → 공유 → 홈 화면에 추가';
+      subEl.textContent = 'Safari로 열기 → 공유 → 홈 화면에 추가';
       btn.style.display = 'none';
+      bar.classList.add('show');
     }
-    bar.classList.add('show');
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    const titleEl = bar.querySelector('.pwa-title');
-    const subEl = bar.querySelector('.pwa-sub');
-    titleEl.textContent = '정부대전청사 식단 앱 설치';
+    titleEl.textContent = '대전청사식단 앱 설치';
     subEl.textContent = '홈 화면에 소야 아이콘으로 바로 열어요';
     btn.textContent = '설치';
     btn.style.display = '';
+    btn.onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      bar.classList.remove('show');
+    };
     bar.classList.add('show');
   });
-  btn.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    bar.classList.remove('show');
-  });
+
+  if (!isChromeDesktopOrMobile && (isAndroid || isIOS)) {
+    showChromeFallback();
+  } else if (isAndroid || isIOS) {
+    setTimeout(showChromeFallback, 1800);
+  }
   closeBtn.addEventListener('click', () => {
     sessionStorage.setItem('pwaDismissed', '1');
     bar.classList.remove('show');
