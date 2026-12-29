@@ -1,6 +1,6 @@
 {
   "name": "정부대전청사 식단",
-  "short_name": "청사식단",
+  "short_name": "대전청사식단",
   "description": "정부대전청사 1·2·3·4동 · 양식당 · 후생동 오늘의 식단",
   "start_url": "./",
   "scope": "./",

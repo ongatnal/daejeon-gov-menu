@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daejeon-gov-menu-v1';
+const CACHE_NAME = 'daejeon-gov-menu-v2';
 const ASSETS = [
   './',
   './index.html',
