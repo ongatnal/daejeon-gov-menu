@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정부대전청사 식단</title>
+<meta name="description" content="정부대전청사 1·2·3·4동 · 양식당 · 후생동 오늘의 식단을 한눈에 확인해요! 매주 월요일 자동 업데이트.">
+<meta name="theme-color" content="#D95D39">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="청사식단">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정부대전청사 식단">
+<meta property="og:title" content="정부대전청사 오늘의 식단 🍱">
+<meta property="og:description" content="1·2·3·4동 · 양식당 · 후생동 오늘 메뉴를 한눈에! 매주 월요일 자동 업데이트">
+<meta property="og:url" content="https://ongatnal.github.io/daejeon-gov-menu/">
+<meta property="og:image" content="https://ongatnal.github.io/daejeon-gov-menu/img/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정부대전청사 오늘의 식단 🍱">
+<meta name="twitter:description" content="1·2·3·4동 · 양식당 · 후생동 오늘 메뉴를 한눈에!">
+<meta name="twitter:image" content="https://ongatnal.github.io/daejeon-gov-menu/img/og-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  /*
+   * Concept exploration (own-look):
+   * 1. Stainless-steel cafeteria tray (cool silver, industrial)
+   * 2. Sunlit warm café/lunch menu board on cream ground with terracotta/apricot
+   *    accents, soft compartment cards, and per-building color badges  <-- CHOSEN
+   * 3. Neon LED food-court signboard (black, glowing)
+   *
+   * Ground: Warm sunlit butter-cream (#FAF4EA) in light mode,
+   *         cozy espresso-walnut (#1E1814) in dark mode.
+   * Fonts:  Jua for friendly round display titles & badges,
+   *         Pretendard for crisp, effortless menu reading.
+   */
+  :root {
+    --ground: #FAF4EA;
+    --surface: #FFFFFF;
+    --tray: #FBF7F0;
+    --tray-line: #EFE5D6;
+    --ink: #2C2119;
+    --muted: #766658;
+    --faint: #A99A8B;
+    --brand: #D95D39;
+    --brand-deep: #B94425;
+    --brand-soft: #FCEAE3;
+    --gold: #E8A236;
+    --gold-soft: #FDF3DF;
+    --shadow-card: 0 6px 20px rgb(92 58 33 / .07);
+    --shadow-float: 0 14px 36px rgb(44 33 25 / .22);
+    --radius-card: 22px;
+    --radius-tray: 16px;
+    /* Per-building signature colors */
+    --c-d1: #E05A47;   --bg-d1: #FDECE9;
+    --c-d2: #D98A1C;   --bg-d2: #FDF3E2;
+    --c-d3: #2E856E;   --bg-d3: #E6F4F0;
+    --c-d4: #3672B8;   --bg-d4: #E8F1FB;
+    --c-west: #8B4E85; --bg-west: #F5EBF4;
+    --c-welfare: #C85C3A; --bg-welfare: #FAECE7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #1B1512;
+      --surface: #261F1B;
+      --tray: #312823;
+      --tray-line: #433730;
+      --ink: #F6EFE6;
+      --muted: #C2B4A6;
+      --faint: #8C7E72;
+      --brand: #F07B56;
+      --brand-deep: #D95D39;
+      --brand-soft: rgb(240 123 86 / .18);
+      --gold: #F2B857;
+      --gold-soft: rgb(242 184 87 / .16);
+      --shadow-card: 0 6px 20px rgb(0 0 0 / .28);
+      --shadow-float: 0 16px 40px rgb(0 0 0 / .55);
+      --c-d1: #FF8C7A;   --bg-d1: rgb(255 140 122 / .18);
+      --c-d2: #F5B85B;   --bg-d2: rgb(245 184 91 / .18);
+      --c-d3: #6CD0B4;   --bg-d3: rgb(108 208 180 / .18);
+      --c-d4: #81B7F7;   --bg-d4: rgb(129 183 247 / .18);
+      --c-west: #D79BD1; --bg-west: rgb(215 155 209 / .18);
+      --c-welfare: #F59777; --bg-welfare: rgb(245 151 119 / .18);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px 0;
+  }
+
+  /* Warm Hero Header */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 20px 20px 18px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #E26B46 0%, #D95334 55%, #B94025 100%);
+    box-shadow: 0 10px 24px rgb(217 83 52 / .24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -36px;
+    top: -36px;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / .12);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -24px;
+    bottom: -48px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgb(255 224 170 / .14);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; min-width: 0; }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .22);
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: rgb(255 255 255 / .88);
+    font-weight: 500;
+  }
+  .hero-art {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #FAF4EA;
+    border: 3px solid rgb(255 255 255 / .88);
+    box-shadow: 0 6px 18px rgb(44 33 25 / .22);
+  }
+  .hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pick-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 2px;
+    background: #FAF4EA;
+    border: 3px solid var(--brand-soft);
+    box-shadow: 0 6px 16px rgb(92 58 33 / .14);
+  }
+  .pick-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Update banner */
+  .refresh-notice {
+    display: none;
+    background: var(--gold-soft);
+    color: var(--ink);
+    border: 1px solid rgb(232 162 54 / .4);
+    border-radius: 16px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  .refresh-notice.show { display: block; }
+  .refresh-notice a {
+    color: var(--brand-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 6px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 1px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+
+  .pill {
+    appearance: none;
+    border: 1px solid var(--tray-line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgb(92 58 33 / .04);
+    transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out;
+  }
+  .pill:active { transform: scale(.95); }
+
+  .pill.day-pill {
+    flex-direction: column;
+    gap: 1px;
+    min-width: 56px;
+    height: 58px;
+    padding: 0 10px;
+    border-radius: 18px;
+  }
+  .pill.day-pill .dow { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .pill.day-pill .md { font-size: 14px; font-weight: 700; }
+  .pill.day-pill.is-today:not(.active) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .pill.day-pill.is-today:not(.active) .dow { color: var(--brand-deep); }
+  .pill.day-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgb(217 83 52 / .28);
+  }
+  .pill.day-pill.active .dow { color: rgb(255 255 255 / .88); }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+  .pill.bldg-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+  .pill.bldg-pill.active .dot {
+    box-shadow: 0 0 0 2px rgb(255 255 255 / .5);
+  }
+
+  .meal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .meal-row .strip { flex: 1 1 auto; }
+  .pill.meal-pill {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+    background: var(--tray);
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .pill.meal-pill.active {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    border-color: rgb(217 93 57 / .32);
+    font-weight: 700;
+  }
+  .dice-btn {
+    appearance: none;
+    border: 0;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 14px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgb(44 33 25 / .14);
+    transition: transform 120ms ease-out;
+  }
+  .dice-btn:active { transform: scale(.94); }
+
+  /* Card Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 18px 18px 15px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    border: 1px solid var(--tray-line);
+    position: relative;
+  }
+  .card.is-pinned {
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgb(232 162 54 / .16);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bldg-id-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .bldg-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 20px;
+    flex: 0 0 auto;
+  }
+  .bldg-title {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pin-tag {
+    font-family: Pretendard, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-deep);
+    background: var(--gold-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .bldg-meta {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .pin-btn {
+    appearance: none;
+    border: 1px solid var(--tray-line);
+    background: var(--tray);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out;
+  }
+  .pin-btn:active { transform: scale(.94); }
+  .pin-btn.pinned {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: #8A5200;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pin-btn.pinned { color: var(--gold); }
+  }
+
+  /* Lunch tray compartment */
+  .section {
+    background: var(--tray);
+    border-radius: var(--radius-tray);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .section-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .price-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .main-dish {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .sub-dishes {
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: var(--muted);
+  }
+  .corner-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .corner-block + .corner-block {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--tray-line);
+  }
+  .corner-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .closed-box {
+    background: var(--tray);
+    border-radius: var(--radius-tray);
+    padding: 18px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .foot-btn {
+    appearance: none;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-deep);
+    padding: 8px 6px;
+    min-height: 36px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .tel-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 4px;
+  }
+
+  .foot-note {
+    margin: 20px 4px 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: center;
+  }
+  .foot-note a {
+    color: var(--brand-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Modal (image + random picker) */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgb(28 20 15 / .72);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+    z-index: 50;
+  }
+  .modal.open { display: flex; }
+  .modal-sheet {
+    background: var(--surface);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-float);
+  }
+  .modal-sheet.pick-sheet {
+    max-width: 380px;
+    padding: 24px 20px 20px;
+    text-align: center;
+    gap: 12px;
+    animation: popIn 200ms cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.92) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pick-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-deep);
+  }
+  .pick-bldg {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 28px;
+    margin: 0;
+    line-height: 1.15;
+  }
+  .pick-menu {
+    background: var(--tray);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .pick-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .pick-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .pick-actions button {
+    flex: 1 1 0;
+    appearance: none;
+    border: 0;
+    min-height: 46px;
+    border-radius: 14px;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .pick-actions button:active { transform: scale(.96); }
+  .btn-soft { background: var(--tray); color: var(--ink); }
+  .btn-primary { background: var(--brand); color: #FFFFFF; }
+
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .modal-bar h2 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .modal-body {
+    overflow: auto;
+    background: #FFFFFF;
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-body img {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+  .modal-foot {
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-kicker" id="hero-kicker">오늘 점심 뭐 먹지?</div>
+      <h1>정부대전청사 식단</h1>
+      <p class="hero-sub" id="header-sub">12/29(화) · 6개 식당 운영</p>
+    </div>
+    <div class="hero-art">
+      <img src="img/soya-mascot.jpg" alt="점심 기다리는 소야">
+    </div>
+  </section>
+
+  <div id="new-week-banner" class="refresh-notice">
+    정부청사 홈페이지에 새 주간 식단표가 올라온 것 같아요.
+    <a href="prompt:정부대전청사 식단 미니앱을 새 주간 식단으로 업데이트해 줘">새 식단 반영 요청</a>
+  </div>
+
+  <div class="controls">
+    <div class="strip" id="day-strip" aria-label="날짜 선택"></div>
+    <div class="strip" id="bldg-strip" aria-label="동 선택"></div>
+    <div class="meal-row">
+      <div class="strip" id="meal-strip" aria-label="식사 시간대 선택"></div>
+      <button type="button" class="dice-btn" id="random-btn">🎲 랜덤 뽑기</button>
+    </div>
+  </div>
+
+  <main class="grid" id="cards"></main>
+
+  <p class="foot-note">
+    출처 <a href="https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1049">정부청사관리본부 구내식당 식단표</a> · 수급 사정에 따라 메뉴가 바뀔 수 있어요<br>
+    <a href="prompt:정부대전청사 식단 미니앱에서 이번 주 외에 바뀐 식단이 있는지 다시 확인해 줘">식단 다시 확인 요청</a>
+  </p>
+</div>
+
+<!-- Random menu picker modal -->
+<div class="modal" id="pick-modal" role="dialog" aria-modal="true" aria-label="오늘의 랜덤 추천">
+  <div class="modal-sheet pick-sheet">
+    <div class="pick-avatar">
+      <img src="img/soya-mascot.jpg" alt="점심 추천하는 소야">
+    </div>
+    <div class="pick-kicker" id="pick-kicker">오늘 점심 여기 어때요?</div>
+    <h2 class="pick-bldg" id="pick-bldg">1동</h2>
+    <div class="pick-menu">
+      <div id="pick-main"></div>
+      <div class="pick-sub" id="pick-sub"></div>
+    </div>
+    <div class="pick-actions">
+      <button type="button" class="btn-soft" id="pick-again">다시 뽑기</button>
+      <button type="button" class="btn-primary" id="pick-ok">좋아요!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Original image zoom modal -->
+<div class="modal" id="img-modal" role="dialog" aria-modal="true" aria-label="원본 식단표">
+  <div class="modal-sheet">
+    <div class="modal-bar">
+      <h2 id="modal-title">원본 식단표</h2>
+      <button type="button" class="pin-btn" id="modal-close">닫기</button>
+    </div>
+    <div class="modal-body">
+      <img id="modal-img" src="" alt="원본 주간 식단표">
+    </div>
+    <div class="modal-foot">
+      <span>좌우로 밀어서 크게 볼 수 있어요</span>
+      <a id="modal-origin" href="https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1049" class="foot-btn">홈페이지 열기 ›</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  { key: "2026-12-28", dow: "월", md: "12/28" },
+  { key: "2026-12-29", dow: "화", md: "12/29" },
+  { key: "2026-12-30", dow: "수", md: "12/30" },
+  { key: "2026-12-31", dow: "목", md: "12/31" },
+  { key: "2027-01-01", dow: "금", md: "1/1" },
+  { key: "2027-01-02", dow: "토", md: "1/2" },
+  { key: "2027-01-03", dow: "일", md: "1/3" },
+];
+
+const MEALS = [
+  { key: "all", label: "전체" },
+  { key: "breakfast", label: "아침" },
+  { key: "lunch", label: "점심" },
+  { key: "dinner", label: "저녁" },
+  { key: "extra", label: "예약·TOGO" },
+];
+
+const THEME = {
+  d1:      { color: "var(--c-d1)",      bg: "var(--bg-d1)",      badge: "1" },
+  d2:      { color: "var(--c-d2)",      bg: "var(--bg-d2)",      badge: "2" },
+  d3:      { color: "var(--c-d3)",      bg: "var(--bg-d3)",      badge: "3" },
+  d4:      { color: "var(--c-d4)",      bg: "var(--bg-d4)",      badge: "4" },
+  west:    { color: "var(--c-west)",    bg: "var(--bg-west)",    badge: "양" },
+  welfare: { color: "var(--c-welfare)", bg: "var(--bg-welfare)", badge: "후" },
+};
+
+const BUILDINGS = [
+  {
+    id: "d1",
+    name: "1동",
+    sub: "19층 · 아라마크",
+    tel: "042-481-6401",
+    reserveTel: "042-481-6405",
+    img: "img/d12.jpg",
+    imgKey: "d12",
+    imgTitle: "1·2동 (19층) 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1049",
+    days: {
+      "2026-12-28": {
+        lunch: [{ label: "한식", price: "5,000원", main: "뚝) 황태사골떡국 · 辛 두부조림", sides: "카레감자채볶음, 아삭이고추무침, 배추김치, 잡곡밥/쌀밥 (보리차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "[뚝] 낙지연포탕 정식", sides: "시원~한 낙지가득 영양연포탕, 바싹 삼치구이, 파래김구이*양념장, 한정식 반찬 2종 (유선예약 09:00~13:00)" }],
+      },
+      "2026-12-29": {
+        lunch: [{ label: "한식", price: "5,000원", main: "뚝) 전주식콩나물국밥(+오징어 사리) · 분홍소세지전&케찹", sides: "꽈리어묵채볶음, 견과류연근조림, 열무김치, 잡곡밥/쌀밥 (결명자차·현미밥)" }],
+        extra: [{ label: "예약식당 · 한정수량", price: "10,000원", main: "스지도가니탕 정식 (인기메뉴)", sides: "뚝배기 스지도가니탕, 삼치구이, 추억소시지*케찹, 한정식 반찬 2종 (유선예약 09:00~13:00)" }],
+      },
+      "2026-12-30": {
+        lunch: [{ label: "한식", price: "5,000원", main: "간장 안동찜닭 · 부추양파겉절이", sides: "건새우 아욱국, 고추장명엽채볶음, 배추김치, 잡곡밥/쌀밥 (녹차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "[훈제오리솥밥 정식]", sides: "뚝) 훈제오리솥밥, 건새우아욱국, 파래김구이, 한식 반찬 2종, 후식고구마맛탕, 망고주스" }],
+      },
+      "2026-12-31": {
+        lunch: [{ label: "한식", price: "5,000원", main: "참치감자짜글이 · 미니돈까스&데미's", sides: "비엔나케찹볶음, 대천도시락김, 깍두기, 잡곡밥/쌀밥 (옥수수차·현미밥)" }],
+        extra: [{ label: "예약식당 · NEW", price: "7,000원", main: "[파채 왕돈까스 정식]", sides: "파채왕돈까스&수제매콤소스, 미니온메밀소바, 양배추샐러드, 맛김치·단무지, 제로사이다" }],
+      },
+      "2027-01-01": { closed: "신정 휴무 (새해 복 많이 받으세요)" },
+      "2027-01-02": { closed: "주말 휴무" },
+      "2027-01-03": { closed: "주말 휴무" },
+    },
+  },
+  {
+    id: "d2",
+    name: "2동",
+    sub: "19층 · 아라마크",
+    tel: "042-481-6402",
+    reserveTel: "042-481-6406",
+    img: "img/d12.jpg",
+    imgKey: "d12",
+    imgTitle: "1·2동 (19층) 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1049",
+    days: {
+      "2026-12-28": {
+        lunch: [{ label: "한식", price: "5,000원", main: "간장제육불고기 · 시금치된장국", sides: "한식잡채, 숙주나물무침, 배추김치, 잡곡밥/쌀밥 (보리차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "[모듬생선구이정식] (인기메뉴)", sides: "갈치/가자미/삼치, 미니뚝 돼지김치찌개, 한식반찬 2종, 파래도시락김, 전통캔식혜" }],
+      },
+      "2026-12-29": {
+        lunch: [{ label: "한식", price: "5,000원", main: "소고기장터국밥 · 순대야채볶음", sides: "알감자조림, 참나물겉절이, 배추김치, 잡곡밥/쌀밥 (결명자차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "7,000원", main: "[남산왕돈까스정식]", sides: "남산왕돈까스, 야채쫄면무침, 크림스프, 사라다모닝빵, 제로콜라 (유선예약 09:00~13:00)" }],
+      },
+      "2026-12-30": {
+        lunch: [{ label: "한식", price: "5,000원", main: "고깃집김치볶음밥 · 미니돈까스*케찹", sides: "팽이된장국, 비빔야채쫄면, 건파래볶음, 깍두기 (녹차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "[뚝배기닭볶음탕정식]", sides: "뚝) 매콤닭볶음탕(+당면사리), 새우튀김 2p, 한식반찬 3종, 포도주스" }],
+      },
+      "2026-12-31": {
+        lunch: [{ label: "한식", price: "5,000원", main: "사골떡만둣국 · 계란완자전*케찹", sides: "도토리묵무침, 팽이미역줄기볶음, 깍두기, 추가 쌀밥 (옥수수차·현미밥)" }],
+        extra: [{ label: "예약식당", price: "7,000원", main: "[뚝] 등뼈해장국정식", sides: "뚝배기 돈등뼈해장국, 미니핫도그*케찹, 아삭이고추&양파, 석박지, 망고주스" }],
+      },
+      "2027-01-01": { closed: "신정 휴무 (새해 복 많이 받으세요)" },
+      "2027-01-02": { closed: "주말 휴무" },
+      "2027-01-03": { closed: "주말 휴무" },
+    },
+  },
+  {
+    id: "d3",
+    name: "3동",
+    sub: "19층 · 풀무원푸드앤컬처",
+    tel: "042-481-6403",
+    reserveTel: "042-481-6407",
+    img: "img/d34.jpg",
+    imgKey: "d34",
+    imgTitle: "3·4동 (19층) 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1050",
+    days: {
+      "2026-12-28": {
+        lunch: [{ label: "일반식", price: "5,000원 · 1013kcal", main: "열무강된장비빔밥&계란프라이", sides: "미역국, 고구마떡누룽지맛탕, 흑임자연근샐러드, 배추김치 (따끈한유자차 · 50%현미밥/저당밥)" }],
+        extra: [
+          { label: "예약식당", price: "10,000원", main: "보양식:) 쭈낙덮밥&통등심돈까스&단호박범벅샐러드", sides: "한정식 사전예약 D-3일 (15,000~30,000원)" },
+          { label: "셀프라면", price: "3,500원", main: "토핑 선택 셀프라면", sides: "11:20~13:00 / 14:00~15:30" },
+        ],
+      },
+      "2026-12-29": {
+        lunch: [{
+          label: "A/B 투코너",
+          price: "5,000원 · A 1163 / B 1140kcal",
+          corners: [
+            { tag: "A", main: "고명듬뿍! 꼬치어묵잔치국수" },
+            { tag: "B", main: "뚝배기 전주식콩나물국밥" },
+          ],
+          sides: "양념두부조림, 잡곡밥/쌀밥, 건새우마늘쫑볶음, 얼갈이겉절이 (시원한보리차 · 저속노화밥)",
+        }],
+        extra: [
+          { label: "예약식당", price: "10,000원", main: "엽기st 뚝배기닭볶음탕*넓적당면&모듬튀김", sides: "" },
+          { label: "셀프라면", price: "3,500원", main: "토핑 선택 셀프라면", sides: "11:20~13:00 / 14:00~15:30" },
+        ],
+      },
+      "2026-12-30": {
+        lunch: [{ label: "일반식", price: "5,000원 · 1276kcal", main: "시래기제육고추장불고기", sides: "잡곡밥/쌀밥, 냉이된장국, 조미김구이, 꽃상추오이무침, 깍두기 (구수한숭늉 · 50%현미밥/저당밥)" }],
+        extra: [
+          { label: "예약식당", price: "10,000원", main: "수육삼합(돈수육*묵은지*온두부)&땅콩비빔막국수", sides: "" },
+          { label: "셀프라면", price: "3,500원", main: "토핑 선택 셀프라면", sides: "11:20~13:00 / 14:00~15:30" },
+        ],
+      },
+      "2026-12-31": {
+        lunch: [{ label: "일반식", price: "5,000원 · 1088kcal", main: "철판눈꽃치즈함박스테이크&데미S", sides: "추가쌀밥, 크림스프, 토마토스파게티, 양상추그린샐러드&드레싱, 배추겉절이 (포도주스 · 50%현미밥/저당밥)" }],
+        extra: [
+          { label: "예약식당", price: "", main: "미운영", sides: "" },
+          { label: "셀프라면", price: "3,500원", main: "토핑 선택 셀프라면", sides: "11:20~13:00 / 14:00~15:30" },
+        ],
+      },
+      "2027-01-01": { closed: "신정 휴무 (새해 복 많이 받으세요)" },
+      "2027-01-02": { closed: "주말 휴무" },
+      "2027-01-03": { closed: "주말 휴무" },
+    },
+  },
+  {
+    id: "d4",
+    name: "4동",
+    sub: "19층 · 풀무원푸드앤컬처",
+    tel: "042-481-6404",
+    reserveTel: "042-481-6408",
+    img: "img/d34.jpg",
+    imgKey: "d34",
+    imgTitle: "3·4동 (19층) 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1050",
+    days: {
+      "2026-12-28": {
+        lunch: [{ label: "일반식", price: "5,000원 · 978kcal", main: "순두부짜글이찌개", sides: "잡곡밥/쌀밥, 깐풍만두강정, 그린샐러드&오리엔탈D, 야끼소바, 치커리드레싱무침, 배추겉절이 (따끈한홍차 · 50%현미밥/저당밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "뚝배기소불고기", sides: "" }],
+      },
+      "2026-12-29": {
+        lunch: [{
+          label: "A/B 투코너",
+          price: "5,000원 · A 1015 / B 1003kcal",
+          corners: [
+            { tag: "A", main: "숯불고기비빔국수&냉면육수" },
+            { tag: "B", main: "사골햄부대찌개&라면사리" },
+          ],
+          sides: "잡곡밥/쌀밥, 깐풍만두강정, 그린샐러드&오리엔탈D, 사절단무지 (디톡스워터/배추김치 · 50%현미밥/저당밥)",
+        }],
+        extra: [{ label: "예약식당", price: "7,000원", main: "도라지돼지불백", sides: "" }],
+      },
+      "2026-12-30": {
+        lunch: [{ label: "일반식", price: "5,000원 · 995kcal", main: "콩나물불고기", sides: "잡곡밥/쌀밥, 미역국, 마카로니콘샐러드, 미나리무생채, 배추김치 (구수한숭늉 · 50%현미밥/저당밥)" }],
+        extra: [{ label: "예약식당", price: "10,000원", main: "불오징어볶음&시래기나물밥", sides: "" }],
+      },
+      "2026-12-31": {
+        lunch: [{ label: "일반식", price: "5,000원 · 1001kcal", main: "잡채밥(with짜장소스)", sides: "추가쌀밥, 달걀파국, 채소불어묵조림, 짜사이무침, 얼갈이겉절이 (따끈한유자차 · 50%현미밥/저당밥)" }],
+        extra: [{ label: "예약식당", price: "", main: "미운영", sides: "" }],
+      },
+      "2027-01-01": { closed: "신정 휴무 (새해 복 많이 받으세요)" },
+      "2027-01-02": { closed: "주말 휴무" },
+      "2027-01-03": { closed: "주말 휴무" },
+    },
+  },
+  {
+    id: "west",
+    name: "양식당",
+    sub: "1동 B1층 · 조식·중식·석식",
+    tel: "042-481-6409",
+    img: "img/west.jpg",
+    imgKey: "west",
+    imgTitle: "양식당 (1동 B1층) 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1051",
+    days: {
+      "2026-12-28": {
+        breakfast: [
+          { label: "아침 A", price: "3,500원", main: "즉석라면 (~09:00)", sides: "쌀밥, 단무지, 배추김치" },
+          { label: "아침 B", price: "4,000원", main: "돈육김치찌개", sides: "계란프라이&케첩, 브로콜리숙회&초장/콩자반, 그린샐러드*소스2종, 쌀밥/깍두기/숭늉" },
+        ],
+        lunch: [{ label: "점심", price: "7,000원 · 1003kcal", main: "투움바파스타 · 목살필라프&계란프라이", sides: "크림스프, 스피니치또띠아피자, 코울슬로콘샐러드, 오이무피클 (레몬에이드 · 저당밥/현미밥50%)" }],
+        dinner: [{ label: "저녁", price: "7,000원 · 987kcal", main: "(직화)소고기만두전골", sides: "흑미잡곡밥, 흑임자새송이두부구이, 볼어묵채소볶음, 깍두기 (식혜)" }],
+        extra: [
+          { label: "TOGO · 겨울별미", price: "5,000~7,500원", main: "베이컨통밀스파게티샐러드(7,000) · 닭강정(7,000) · 매운어묵두유면키토롤(7,500) · 딸기요거트볼(7,000)", sides: "월/수 고구마빠스(5,000원) 상시판매" },
+        ],
+      },
+      "2026-12-29": {
+        breakfast: [
+          { label: "아침 A", price: "3,500원", main: "즉석라면 (~09:00)", sides: "쌀밥, 단무지, 배추김치" },
+          { label: "아침 B", price: "4,000원", main: "버섯야채탕", sides: "계란프라이&케첩, 감자채볶음/상추무침, 그린샐러드*소스2종, 쌀밥/깍두기/숭늉" },
+        ],
+        lunch: [{ label: "점심", price: "7,000원 · 982kcal", main: "차돌파채떡볶이 · (미니)참치마요비빔밥", sides: "우동국물, 맛초킹만두강정, 시리얼그린샐러드&드레싱, 깍두기 (녹차 · 저당밥/현미밥50%)" }],
+        dinner: [{ label: "저녁", price: "7,000원 · 899kcal", main: "포차식가락우동&열탄불고기", sides: "충무김밥, 고구마떡맛탕, 마카로니콘샐러드, 배추겉절이 (미숫가루)" }],
+        extra: [
+          { label: "TOGO · 겨울별미", price: "5,000~7,500원", main: "치킨시저샐러드(7,000) · 닭강정(7,000) · 케이준치킨텐더두유면키토롤(7,500) · 딸기요거트볼(7,000)", sides: "화/목/금 군고구마(5,000원) 상시판매" },
+        ],
+      },
+      "2026-12-30": {
+        breakfast: [
+          { label: "아침 A", price: "3,500원", main: "즉석라면 (~09:00)", sides: "쌀밥, 단무지, 배추김치" },
+          { label: "아침 B", price: "4,000원", main: "황태미역국", sides: "계란프라이&케첩, 비엔나소시지채소볶음/마늘쫑지무침, 그린샐러드*소스2종, 쌀밥/깍두기/숭늉" },
+        ],
+        lunch: [{ label: "점심 · 일식특선", price: "7,000원 · 1012kcal", main: "돈코츠라멘 · 도제유부초밥 2ps", sides: "가쓰오타코야끼, 양상추그린샐러드&드레싱, 쯔게모노 (매실차)" }],
+        dinner: [{ label: "저녁", price: "7,000원 · 954kcal", main: "베이컨김치볶음밥&김가루 · 단호박샌드위치", sides: "유부된장국, 매콤야끼볶음면, 산더미그린샐러드&드레싱, 깍두기 (오렌지주스)" }],
+        extra: [
+          { label: "TOGO · 겨울별미", price: "5,000~7,500원", main: "참치마요버섯샐러드(7,000) · 닭강정(7,000) · 참치와사비두유면키토롤(7,500) · 딸기요거트볼(7,000)", sides: "월/수 고구마빠스(5,000원) 상시판매" },
+        ],
+      },
+      "2026-12-31": {
+        breakfast: [
+          { label: "아침 A", price: "3,500원", main: "즉석라면 (~09:00)", sides: "쌀밥, 단무지, 배추김치" },
+          { label: "아침 B", price: "4,000원", main: "김치어묵국", sides: "계란프라이&케첩, 두부양념조림/무채장아찌, 그린샐러드*소스2종, 쌀밥/깍두기/숭늉" },
+        ],
+        lunch: [{ label: "점심", price: "7,000원 · 994kcal", main: "돌솥제육비빔밥 · 피쉬앤칩스&콘타르's", sides: "얼갈이된장국, 들기름메밀국수, 깍두기 (보리차)" }],
+        dinner: [{ label: "저녁", price: "", main: "미운영 (후생동 이용 안내)", sides: "" }],
+        extra: [
+          { label: "TOGO · 겨울별미", price: "5,000~7,500원", main: "쉬림프두유면샐러드(7,000) · 닭강정(7,000) · 닭가슴살두유면키토롤(7,500) · 딸기요거트볼(7,000)", sides: "화/목/금 군고구마(5,000원) 상시판매" },
+        ],
+      },
+      "2027-01-01": { closed: "신정 휴무 (TOGO 미운영)" },
+      "2027-01-02": { closed: "토요일 휴무 (후생동 운영)" },
+      "2027-01-03": {
+        lunch: [{ label: "일요일 중식 (11:20~13:00)", price: "5,000원 · 955kcal", main: "손만두떡국", sides: "두부양념조림, 콩나물무침, 무말랭이무침, 배추김치, 쌀밥/현미밥50%" }],
+        dinner: [{ label: "일요일 석식 (17:00~18:30)", price: "5,000원 · 966kcal", main: "유부채잔치국수 · 교자만두강정", sides: "그린샐러드&드레싱, 사절단무지, 쌀밥/현미밥50%" }],
+      },
+    },
+  },
+  {
+    id: "welfare",
+    name: "후생동",
+    sub: "조식·중식·간식·석식 · 아라마크",
+    tel: "042-481-6410",
+    img: "img/welfare.jpg",
+    imgKey: "welfare",
+    imgTitle: "후생동 주간 식단표",
+    origin: "https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003&rc=1052",
+    days: {
+      "2026-12-28": {
+        breakfast: [{ label: "조식 (07:30~09:00)", price: "4,000원", main: "얼큰김치국", sides: "계란후라이, 햄마늘쫑볶음, 도시락김, 배추김치, 쌀밥/숭늉" }],
+        lunch: [
+          { label: "A 든든한 한식", price: "5,000원", main: "제육김치두루치기", sides: "열무된장국, 연두부, 숙주나물, 깍두기, 쌀밥" },
+          { label: "B 골라먹는 일품식", price: "5,000원", main: "함박오므라이스", sides: "우동장국, 메가크런치, 피클/배추김치 (특별식 +2,000원: 샤오롱바오)" },
+        ],
+        dinner: [
+          { label: "석식 일반식", price: "5,000원", main: "(大)콩나물국밥 · 순대부추찜*초장", sides: "김구이, 무말랭이무침, 배추김치, 쌀밥" },
+          { label: "★특별식 (85개 한정)", price: "7,000원", main: "왕돈가스", sides: "크림스프, 에그샐러드빵, 그린샐러드, 피클/배추김치, 쌀밥 (17:30~18:30)" },
+        ],
+        extra: [
+          { label: "샐러드도시락", price: "7,000원", main: "홀그레인닭가슴살 샐러드", sides: "11:20~소진 시까지" },
+          { label: "간식 (15:00~16:00)", price: "3,500~10,000원", main: "불고기/고르곤졸라 피자 + 이디야 커피쿠폰 2장 (10,000원) · 셀프라면/짜파게티 (3,500원)", sides: "" },
+        ],
+      },
+      "2026-12-29": {
+        breakfast: [{ label: "조식 (07:30~09:00)", price: "4,000원", main: "청국장찌개", sides: "계란후라이, 브로콜리숙회, 도시락김, 배추김치, 쌀밥/숭늉" }],
+        lunch: [
+          { label: "A 든든한 한식", price: "5,000원", main: "돼지짜글이찌개 · 돈가스강정", sides: "어묵조림, 부추겉절이, 깍두기, 쌀밥" },
+          { label: "B 골라먹는 일품식", price: "5,000원", main: "돈가스김치나베", sides: "감자샐러드, 단무지*산고추, 배추김치/쌀밥 (특별식 +2,000원: 바싹불고기)" },
+        ],
+        dinner: [
+          { label: "석식 일반식", price: "5,000원", main: "곤드레밥 · 비지찌개", sides: "비엔나소세지볶음, 무생채, 고추장아찌, 백김치" },
+          { label: "★특별식 (85개 한정)", price: "7,000원", main: "(뚝)시래기닭볶음탕", sides: "오징어부추전, 해초무침, 배추김치, 쌀밥, 사과주스 (17:30~18:30)" },
+        ],
+        extra: [
+          { label: "샐러드도시락", price: "7,000원", main: "치킨텐더 샐러드", sides: "11:20~소진 시까지" },
+          { label: "간식 (15:00~16:00)", price: "3,500~10,000원", main: "불고기/고르곤졸라 피자 + 이디야 커피쿠폰 2장 (10,000원) · 셀프라면/짜파게티 (3,500원)", sides: "" },
+        ],
+      },
+      "2026-12-30": {
+        breakfast: [{ label: "조식 (07:30~09:00)", price: "4,000원", main: "순두부찌개", sides: "스크램블에그, 명엽채볶음, 도시락김, 배추김치, 쌀밥/숭늉" }],
+        lunch: [
+          { label: "A 든든한 한식", price: "5,000원", main: "두부조림 · 쇠고기미역국", sides: "잔멸치볶음, 콩나물무침, 깍두기, 쌀밥" },
+          { label: "B 골라먹는 일품식", price: "5,000원", main: "간짜장*후라이", sides: "가쓰오장국, 단무지*양파*춘장, 배추김치/쌀밥 (특별식 +2,000원: 타코야끼)" },
+        ],
+        dinner: [
+          { label: "석식 일반식", price: "5,000원", main: "오징어가스*타르타르s", sides: "얼큰어묵국, 미역줄기볶음, 병아리콩조림, 김치볶음, 쌀밥" },
+          { label: "★특별식 (85개 한정)", price: "7,000원", main: "(뚝)제육덮밥*김가루", sides: "계란국, 소떡소떡, 상추겉절이, 배추김치, 요구르트 (17:30~18:30)" },
+        ],
+        extra: [
+          { label: "샐러드도시락", price: "7,000원", main: "베이컨 샐러드", sides: "11:20~소진 시까지" },
+          { label: "간식 (15:00~16:00)", price: "3,500~10,000원", main: "불고기/고르곤졸라 피자 + 이디야 커피쿠폰 2장 (10,000원) · 셀프라면/짜파게티 (3,500원)", sides: "" },
+        ],
+      },
+      "2026-12-31": {
+        breakfast: [{ label: "조식 (07:30~09:00)", price: "4,000원", main: "오징어무국", sides: "계란후라이, 볼어묵조림, 도시락김, 배추김치, 쌀밥/숭늉" }],
+        lunch: [{ label: "A 든든한 한식", price: "5,000원", main: "순살치킨가스", sides: "아욱국, 건파래자반, 푸실리케찹조림, 깍두기, 쌀밥" }],
+        dinner: [{ label: "석식 일반식", price: "5,000원", main: "카레라이스", sides: "유부장국, 미트볼케찹조림, 락교*산고추지, 깍두기, 쌀밥" }],
+        extra: [{ label: "간식 (15:00~16:00)", price: "3,500원", main: "셀프라면 or 짜파게티", sides: "배추김치" }],
+      },
+      "2027-01-01": {
+        lunch: [{ label: "중식 A (11:20~13:00)", price: "5,000원", main: "쇠고기떡국 · 너비아니육전", sides: "연두부*양념장, 참나물겉절이, 깍두기, 쌀밥" }],
+        dinner: [{ label: "석식 일반식 (17:00~18:30)", price: "5,000원", main: "간장계란밥 · 스팸구이", sides: "김치국, 도시락김, 깍두기, 요구르트" }],
+      },
+      "2027-01-02": {
+        lunch: [{ label: "중식 A (11:20~13:00)", price: "5,000원", main: "돈가스 · 쇠고기무국", sides: "도토리묵상추무침, 고춧잎지, 배추김치, 쌀밥" }],
+        dinner: [{ label: "석식 일반식 (17:00~18:30)", price: "5,000원", main: "사골만두국 · 계란찜", sides: "표고버섯볶음, 양념깻잎지, 깍두기, 쌀밥" }],
+      },
+      "2027-01-03": { closed: "일요일 휴무 (양식당은 운영)" },
+    },
+  },
+];
+
+function todayKey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const k = `${y}-${m}-${d}`;
+  return DAYS.some(x => x.key === k) ? k : "2026-12-29";
+}
+
+function defaultMeal() {
+  const h = new Date().getHours();
+  if (h < 9) return "breakfast";
+  if (h < 14) return "lunch";
+  if (h < 20) return "dinner";
+  return "all";
+}
+
+function getPinned() {
+  try { return localStorage.getItem("pinned_bldg") || ""; } catch { return ""; }
+}
+function setPinned(id) {
+  try {
+    if (id) localStorage.setItem("pinned_bldg", id);
+    else localStorage.removeItem("pinned_bldg");
+  } catch {}
+}
+
+let state = {
+  day: todayKey(),
+  bldg: sessionStorage.getItem("sel_bldg") || "all",
+  meal: sessionStorage.getItem("sel_meal") || defaultMeal(),
+};
+
+const KNOWN_IMG_FRAGMENTS = {
+  d12: "img_c909993b-3f90-4026-8513-4afc8e48299b",
+  d34: "img_c65b2456-c9c8-43df-929c-69b05ad50ba6",
+  west: "img_42143519-1bef-4876-82c4-3f2934349830",
+  welfare: "img_7d94a34a-f502-484f-a793-864124afc47e",
+};
+
+function checkLiveImages(data) {
+  const live = (data && data.live_images) || {};
+  let changed = false;
+  for (const k of Object.keys(KNOWN_IMG_FRAGMENTS)) {
+    if (live[k] && live[k].url && !live[k].url.includes(KNOWN_IMG_FRAGMENTS[k])) {
+      changed = true;
+    }
+  }
+  document.getElementById("new-week-banner").classList.toggle("show", changed);
+}
+
+function esc(s) {
+  return String(s || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function openCount(dayKey, mealKey) {
+  return BUILDINGS.filter(b => {
+    const info = b.days[dayKey];
+    if (!info || info.closed) return false;
+    if (mealKey === "all") return true;
+    return Array.isArray(info[mealKey]) && info[mealKey].length > 0;
+  }).length;
+}
+
+function renderControls() {
+  const tKey = todayKey();
+  document.getElementById("day-strip").innerHTML = DAYS.map(d => {
+    const isToday = d.key === tKey;
+    const active = d.key === state.day ? "active" : "";
+    return `<button type="button" class="pill day-pill ${isToday ? "is-today" : ""} ${active}" data-day="${d.key}">
+      <span class="dow">${isToday ? "오늘" : d.dow}</span>
+      <span class="md">${d.md}</span>
+    </button>`;
+  }).join("");
+
+  const pinned = getPinned();
+  const bldgOpts = [{ id: "all", name: "전체 동", color: "" }].concat(
+    BUILDINGS.map(b => ({
+      id: b.id,
+      name: b.id === pinned ? `★ ${b.name}` : b.name,
+      color: THEME[b.id].color,
+    }))
+  );
+  document.getElementById("bldg-strip").innerHTML = bldgOpts.map(b => {
+    const dot = b.color ? `<span class="dot" style="background:${b.color}"></span>` : "";
+    return `<button type="button" class="pill bldg-pill ${b.id === state.bldg ? "active" : ""}" data-bldg="${b.id}">${dot}${esc(b.name)}</button>`;
+  }).join("");
+
+  document.getElementById("meal-strip").innerHTML = MEALS.map(m =>
+    `<button type="button" class="pill meal-pill ${m.key === state.meal ? "active" : ""}" data-meal="${m.key}">${esc(m.label)}</button>`
+  ).join("");
+
+  const dObj = DAYS.find(d => d.key === state.day) || DAYS[1];
+  const mObj = MEALS.find(m => m.key === state.meal) || MEALS[0];
+  const cnt = openCount(state.day, state.meal);
+  const kickerMap = {
+    breakfast: "든든한 아침 뭐 먹지?",
+    lunch: "오늘 점심 뭐 먹지?",
+    dinner: "오늘 저녁 뭐 먹지?",
+    extra: "예약·간식·TOGO 모아보기",
+    all: "오늘 하루 식단 한눈에",
+  };
+  document.getElementById("hero-kicker").textContent = kickerMap[state.meal] || "오늘 뭐 먹지?";
+  document.getElementById("header-sub").textContent =
+    `${dObj.md}(${dObj.dow}) · ${mObj.label} · ${cnt}곳 운영 중`;
+}
+
+function renderSection(item, theme) {
+  let body = "";
+  if (item.corners && item.corners.length) {
+    body = item.corners.map(c =>
+      `<div class="corner-block">
+        <span class="corner-tag" style="background:${theme.bg}; color:${theme.color}">${esc(c.tag)}코너</span>
+        <div class="main-dish">${esc(c.main)}</div>
+      </div>`
+    ).join("");
+  } else {
+    body = `<div class="main-dish">${esc(item.main)}</div>`;
+  }
+  const sides = item.sides ? `<div class="sub-dishes">${esc(item.sides)}</div>` : "";
+  return `<div class="section">
+    <div class="section-head">
+      <span class="section-label" style="background:${theme.bg}; color:${theme.color}">${esc(item.label)}</span>
+      ${item.price ? `<span class="price-pill">${esc(item.price)}</span>` : ""}
+    </div>
+    ${body}
+    ${sides}
+  </div>`;
+}
+
+function renderCards() {
+  const pinned = getPinned();
+  let list = BUILDINGS.slice();
+  if (state.bldg !== "all") {
+    list = list.filter(b => b.id === state.bldg);
+  } else if (pinned) {
+    list.sort((a, b) => (a.id === pinned ? -1 : b.id === pinned ? 1 : 0));
+  }
+
+  document.getElementById("cards").innerHTML = list.map(b => {
+    const t = THEME[b.id];
+    const info = b.days[state.day] || { closed: "등록된 식단이 없어요" };
+    const isPinned = pinned === b.id;
+    let bodyHtml = "";
+
+    if (info.closed) {
+      bodyHtml = `<div class="closed-box">${esc(info.closed)}</div>`;
+    } else {
+      const mealKeys = state.meal === "all"
+        ? ["breakfast", "lunch", "dinner", "extra"]
+        : [state.meal];
+      const sections = [];
+      for (const mk of mealKeys) {
+        if (Array.isArray(info[mk])) {
+          for (const it of info[mk]) sections.push(renderSection(it, t));
+        }
+      }
+      bodyHtml = sections.length
+        ? sections.join("")
+        : `<div class="closed-box">선택한 시간대 메뉴가 없어요</div>`;
+    }
+
+    const telHtml = b.reserveTel
+      ? `<a class="tel-link" href="tel:${b.reserveTel}">예약 ${b.reserveTel.slice(-4)}</a>`
+      : `<a class="tel-link" href="tel:${b.tel}">문의 ${b.tel.slice(-4)}</a>`;
+
+    return `<article class="card ${isPinned ? "is-pinned" : ""}">
+      <div class="card-head">
+        <div class="bldg-id-row">
+          <div class="bldg-badge" style="background:${t.bg}; color:${t.color}">${esc(t.badge)}</div>
+          <div>
+            <h2 class="bldg-title">${esc(b.name)}${isPinned ? `<span class="pin-tag">자주 감</span>` : ""}</h2>
+            <p class="bldg-meta">${esc(b.sub)}</p>
+          </div>
+        </div>
+        <button type="button" class="pin-btn ${isPinned ? "pinned" : ""}" data-pin="${b.id}">${isPinned ? "★ 고정됨" : "☆ 고정"}</button>
+      </div>
+      ${bodyHtml}
+      <div class="card-foot">
+        ${telHtml}
+        <button type="button" class="foot-btn" data-img="${b.id}">원본 식단표 보기 ›</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function render() {
+  renderControls();
+  renderCards();
+}
+
+function rollRandom() {
+  const candidates = [];
+  const mealKeys = state.meal === "all" ? ["breakfast", "lunch", "dinner"] : [state.meal];
+  for (const b of BUILDINGS) {
+    const info = b.days[state.day];
+    if (!info || info.closed) continue;
+    for (const mk of mealKeys) {
+      if (!Array.isArray(info[mk])) continue;
+      for (const it of info[mk]) {
+        if (it.corners && it.corners.length) {
+          for (const c of it.corners) {
+            candidates.push({ b, label: `${it.label} · ${c.tag}코너`, main: c.main, sub: it.price || "" });
+          }
+        } else if (it.main && !it.main.includes("미운영")) {
+          candidates.push({ b, label: it.label, main: it.main, sub: it.price || "" });
+        }
+      }
+    }
+  }
+  const modal = document.getElementById("pick-modal");
+  if (!candidates.length) {
+    document.getElementById("pick-kicker").textContent = "선택 가능한 메뉴가 없어요";
+    document.getElementById("pick-bldg").textContent = "휴무예요";
+    document.getElementById("pick-main").textContent = "다른 날짜나 시간대를 골라 주세요";
+    document.getElementById("pick-sub").textContent = "";
+    modal.classList.add("open");
+    return;
+  }
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  const t = THEME[pick.b.id];
+  document.getElementById("pick-kicker").textContent = `오늘의 추천 · ${pick.label}`;
+  const bEl = document.getElementById("pick-bldg");
+  bEl.textContent = pick.b.name;
+  bEl.style.color = t.color;
+  document.getElementById("pick-main").textContent = pick.main;
+  document.getElementById("pick-sub").textContent = [pick.b.sub, pick.sub].filter(Boolean).join(" · ");
+  modal.classList.add("open");
+}
+
+document.addEventListener("click", (e) => {
+  const dayBtn = e.target.closest("[data-day]");
+  if (dayBtn) { state.day = dayBtn.dataset.day; render(); return; }
+  const bldgBtn = e.target.closest("[data-bldg]");
+  if (bldgBtn) { state.bldg = bldgBtn.dataset.bldg; sessionStorage.setItem("sel_bldg", state.bldg); render(); return; }
+  const mealBtn = e.target.closest("[data-meal]");
+  if (mealBtn) { state.meal = mealBtn.dataset.meal; sessionStorage.setItem("sel_meal", state.meal); render(); return; }
+  const pinBtn = e.target.closest("[data-pin]");
+  if (pinBtn) {
+    const id = pinBtn.dataset.pin;
+    setPinned(getPinned() === id ? "" : id);
+    render();
+    return;
+  }
+  const imgBtn = e.target.closest("[data-img]");
+  if (imgBtn) {
+    const b = BUILDINGS.find(x => x.id === imgBtn.dataset.img);
+    if (!b) return;
+    document.getElementById("modal-title").textContent = b.imgTitle;
+    const live = window.initialData && window.initialData.live_images && window.initialData.live_images[b.imgKey];
+    document.getElementById("modal-img").src = b.img;
+    document.getElementById("modal-origin").href = (live && live.page) || b.origin;
+    document.getElementById("img-modal").classList.add("open");
+    return;
+  }
+});
+
+document.getElementById("random-btn").addEventListener("click", rollRandom);
+document.getElementById("pick-again").addEventListener("click", rollRandom);
+document.getElementById("pick-ok").addEventListener("click", () => {
+  document.getElementById("pick-modal").classList.remove("open");
+});
+document.getElementById("pick-modal").addEventListener("click", (e) => {
+  if (e.target.id === "pick-modal") document.getElementById("pick-modal").classList.remove("open");
+});
+
+document.getElementById("modal-close").addEventListener("click", () => {
+  document.getElementById("img-modal").classList.remove("open");
+});
+document.getElementById("img-modal").addEventListener("click", (e) => {
+  if (e.target.id === "img-modal") document.getElementById("img-modal").classList.remove("open");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    fetch("api/check").then(r => r.json()).then(checkLiveImages).catch(() => {});
+  }
+});
+
+render();
+if (window.initialData) checkLiveImages(window.initialData);
+</script>
+<style>
+  #pwa-install-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 480px;
+    margin: 0 auto;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    color: #2C2119;
+    border: 1px solid #EFE5D6;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(44,33,25,0.16);
+    z-index: 9999;
+    font-family: Pretendard, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    #pwa-install-bar { background: #2B221C; color: #FAF4EA; border-color: #46382E; }
+  }
+  #pwa-install-bar.show { display: flex; }
+  #pwa-install-bar img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
+  #pwa-install-bar .pwa-txt { flex: 1; min-width: 0; }
+  #pwa-install-bar .pwa-title { font-weight: 700; font-size: 13.5px; line-height: 1.25; }
+  #pwa-install-bar .pwa-sub { font-size: 11.5px; opacity: 0.72; margin-top: 2px; }
+  #pwa-install-btn {
+    border: 0;
+    background: #D95D39;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #pwa-install-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.5;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+</style>
+<div id="pwa-install-bar" role="region" aria-label="앱 설치 안내">
+  <img src="img/icon-192.png" alt="소야 아이콘">
+  <div class="pwa-txt">
+    <div class="pwa-title">정부대전청사 식단 앱 설치</div>
+    <div class="pwa-sub">홈 화면에 소야 아이콘으로 바로 열어요</div>
+  </div>
+  <button id="pwa-install-btn" type="button">설치</button>
+  <button id="pwa-install-close" type="button" aria-label="닫기">×</button>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+(() => {
+  let deferredPrompt = null;
+  const bar = document.getElementById('pwa-install-bar');
+  const btn = document.getElementById('pwa-install-btn');
+  const closeBtn = document.getElementById('pwa-install-close');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone || sessionStorage.getItem('pwaDismissed') === '1') return;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    bar.classList.add('show');
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    bar.classList.remove('show');
+  });
+  closeBtn.addEventListener('click', () => {
+    sessionStorage.setItem('pwaDismissed', '1');
+    bar.classList.remove('show');
+  });
+  window.addEventListener('appinstalled', () => bar.classList.remove('show'));
+})();
+</script>
+</body>
+</html>
