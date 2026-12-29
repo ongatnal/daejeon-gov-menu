@@ -1431,16 +1431,16 @@ if ('serviceWorker' in navigator) {
   if (isStandalone || sessionStorage.getItem('pwaDismissed') === '1') return;
 
   const ua = navigator.userAgent || '';
-  const isKakao = /KAKAOTALK/i.test(ua);
+  const isInApp = /KAKAOTALK|Barcelona|Threads|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|BAND/i.test(ua);
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-  if (isKakao) {
+  if (isInApp) {
     const titleEl = bar.querySelector('.pwa-title');
     const subEl = bar.querySelector('.pwa-sub');
     if (isAndroid) {
       titleEl.textContent = '소야 아이콘으로 앱 설치하기';
-      subEl.textContent = '카톡에선 설치가 안 돼요 · 크롬으로 열어요';
+      subEl.textContent = '이 앱에선 설치가 안 돼요 · 크롬으로 열어요';
       btn.textContent = '크롬으로 열기';
       btn.addEventListener('click', () => {
         location.href = 'intent://ongatnal.github.io/daejeon-gov-menu/#Intent;scheme=https;package=com.android.chrome;end';
