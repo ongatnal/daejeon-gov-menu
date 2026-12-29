@@ -1428,9 +1428,39 @@ if ('serviceWorker' in navigator) {
   const closeBtn = document.getElementById('pwa-install-close');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (isStandalone || sessionStorage.getItem('pwaDismissed') === '1') return;
+
+  const ua = navigator.userAgent || '';
+  const isKakao = /KAKAOTALK/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  if (isKakao) {
+    const titleEl = bar.querySelector('.pwa-title');
+    const subEl = bar.querySelector('.pwa-sub');
+    if (isAndroid) {
+      titleEl.textContent = '소야 아이콘으로 앱 설치하기';
+      subEl.textContent = '카톡에선 설치가 안 돼요 · 크롬으로 열어요';
+      btn.textContent = '크롬으로 열기';
+      btn.addEventListener('click', () => {
+        location.href = 'intent://ongatnal.github.io/daejeon-gov-menu/#Intent;scheme=https;package=com.android.chrome;end';
+      });
+    } else if (isIOS) {
+      titleEl.textContent = '홈 화면에 앱으로 추가';
+      subEl.textContent = '오른쪽 아래 Safari로 열기 → 공유 → 홈 화면에 추가';
+      btn.style.display = 'none';
+    }
+    bar.classList.add('show');
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    const titleEl = bar.querySelector('.pwa-title');
+    const subEl = bar.querySelector('.pwa-sub');
+    titleEl.textContent = '정부대전청사 식단 앱 설치';
+    subEl.textContent = '홈 화면에 소야 아이콘으로 바로 열어요';
+    btn.textContent = '설치';
+    btn.style.display = '';
     bar.classList.add('show');
   });
   btn.addEventListener('click', async () => {
