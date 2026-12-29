@@ -1428,7 +1428,31 @@ if ('serviceWorker' in navigator) {
   const btn = document.getElementById('pwa-install-btn');
   const closeBtn = document.getElementById('pwa-install-close');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone || sessionStorage.getItem('pwaDismissed') === '1') return;
+  function isGcSkipped() {
+    try { return localStorage.getItem('skipgc') === 't'; } catch { return false; }
+  }
+  function trackGcEvent(path, title) {
+    if (isGcSkipped()) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (window.goatcounter && window.goatcounter.count) {
+        clearInterval(timer);
+        window.goatcounter.count({ path, title, event: true });
+      } else if (tries >= 20) {
+        clearInterval(timer);
+      }
+    }, 300);
+  }
+  window.addEventListener('appinstalled', () => {
+    bar.classList.remove('show');
+    trackGcEvent('/pwa-installed', 'PWA Installed');
+  });
+  if (isStandalone) {
+    trackGcEvent('/app-open', 'App Open (Installed)');
+    return;
+  }
+  if (sessionStorage.getItem('pwaDismissed') === '1') return;
 
   const ua = navigator.userAgent || '';
   const isAndroid = /Android/i.test(ua);
@@ -1481,24 +1505,6 @@ if ('serviceWorker' in navigator) {
     sessionStorage.setItem('pwaDismissed', '1');
     bar.classList.remove('show');
   });
-  function isGcSkipped() {
-    try { return localStorage.getItem('skipgc') === 't'; } catch { return false; }
-  }
-  window.addEventListener('appinstalled', () => {
-    bar.classList.remove('show');
-    if (!isGcSkipped() && window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({ path: '/pwa-installed', title: 'PWA Installed', event: true });
-    }
-  });
-  if (isStandalone) {
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        if (!isGcSkipped() && window.goatcounter && window.goatcounter.count) {
-          window.goatcounter.count({ path: '/app-open', title: 'App Open (Home Screen)', event: true });
-        }
-      }, 1500);
-    });
-  }
 })();
 </script>
 <script>
