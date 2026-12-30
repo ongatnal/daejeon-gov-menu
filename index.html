@@ -1081,11 +1081,7 @@ function todayKey() {
 }
 
 function defaultMeal() {
-  const h = new Date().getHours();
-  if (h < 9) return "breakfast";
-  if (h < 14) return "lunch";
-  if (h < 20) return "dinner";
-  return "all";
+  return "lunch";
 }
 
 function getPinned() {
